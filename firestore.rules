@@ -1,0 +1,35 @@
+ExerciseDB API o similaresrules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reglas para usuarios - solo el usuario puede acceder a sus datos
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Reglas para ejercicios - lectura pública, escritura solo para usuarios autenticados
+    match /exercises/{exerciseId} {
+      allow read: if true; // Todos pueden leer ejercicios
+      allow write: if request.auth != null; // Solo usuarios autenticados pueden crear/editar
+    }
+    
+    // Reglas para rutinas - el usuario solo puede acceder a sus rutinas o rutinas públicas
+    match /routines/{routineId} {
+      allow read: if request.auth != null && 
+        (request.auth.uid == resource.data.userId || resource.data.isPublic == true);
+      allow write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Reglas para sesiones de entrenamiento - solo el usuario puede acceder a sus sesiones
+    match /workoutSessions/{sessionId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Reglas para registros de progreso - solo el usuario puede acceder a su progreso
+    match /progressRecords/{recordId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+  }
+}
