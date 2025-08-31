@@ -1,5 +1,5 @@
 # FitnesProyecto - Aplicación de Fitness
-
+[![Captura-de-pantalla-2025-08-31-122729.png](https://i.postimg.cc/MGQ7T9CW/Captura-de-pantalla-2025-08-31-122729.png)](https://postimg.cc/QBj9YJNP)
 Una aplicación completa de fitness desarrollada con **Expo React Native** que permite a los usuarios crear rutinas personalizadas, realizar entrenamientos guiados y hacer seguimiento de su progreso.
 
 ## Tecnologías Utilizadas
